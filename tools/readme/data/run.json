@@ -1,0 +1,416 @@
+{
+ "recorded": "2026-12-11",
+ "script_version": "1.0.0",
+ "python": "3.13.17",
+ "os": "Windows 10",
+ "already_in_vault": 4,
+ "prompt_at": 0.518,
+ "entered_at": 2.931,
+ "events": [
+  [
+   0.518,
+   "============================================================"
+  ],
+  [
+   0.518,
+   "\n🛰️  WiGLE Vault - Wardriving Data Backup Tool\n    Version 1.0.0\n============================================================\n\n📖 How to get your token:\n   1. Visit https://wigle.net/account\n   2. Click 'Show my token'\n   3. Copy the 'Encoded for use' value"
+  ],
+  [
+   0.518,
+   "\n\n🔑 Paste your WiGLE token here: "
+  ],
+  [
+   2.932,
+   "\n"
+  ],
+  [
+   2.933,
+   "============================================================"
+  ],
+  [
+   2.933,
+   "\n🛰️  WiGLE Vault - Wardriving Data Backup Tool\n    Version 1.0.0\n============================================================\n"
+  ],
+  [
+   2.933,
+   "📂 Saving to: D:\\tmp\\wardrive\\vault\n\n📄 Fetching page 1...\n"
+  ],
+  [
+   2.943,
+   "   Found 14 transaction(s) on this page"
+  ],
+  [
+   2.943,
+   "\n"
+  ],
+  [
+   2.943,
+   "   ⏭️  Skipping 20251018-00417.csv (already exists, 2,412,887 bytes)"
+  ],
+  [
+   2.943,
+   "\n"
+  ],
+  [
+   2.944,
+   "   ⏭️  Skipping 20251011-00392.csv (already exists, 868,204 bytes)"
+  ],
+  [
+   2.944,
+   "\n"
+  ],
+  [
+   2.944,
+   "   ⏭️  Skipping 20250927-01108.csv (already exists, 5,930,112 bytes)"
+  ],
+  [
+   2.944,
+   "\n"
+  ],
+  [
+   2.944,
+   "   ⏭️  Skipping 20250906-00771.csv (already exists, 412,650 bytes)"
+  ],
+  [
+   2.944,
+   "\n"
+  ],
+  [
+   2.945,
+   "   ⬇️  Downloading 20250815-00233.csv..."
+  ],
+  [
+   2.945,
+   " "
+  ],
+  [
+   4.698,
+   "✅ (113.23 MB)"
+  ],
+  [
+   4.698,
+   "\n"
+  ],
+  [
+   5.2,
+   "   ⬇️  Downloading 20250802-01560.csv..."
+  ],
+  [
+   5.2,
+   " "
+  ],
+  [
+   5.22,
+   "✅ (3.22 MB)"
+  ],
+  [
+   5.22,
+   "\n"
+  ],
+  [
+   5.721,
+   "   ⬇️  Downloading 20250719-00048.csv..."
+  ],
+  [
+   5.721,
+   " "
+  ],
+  [
+   5.725,
+   "✅ (62.81 KB)"
+  ],
+  [
+   5.725,
+   "\n"
+  ],
+  [
+   6.226,
+   "   ⬇️  Downloading 20250704-00915.csv..."
+  ],
+  [
+   6.226,
+   " "
+  ],
+  [
+   6.284,
+   "✅ (8.68 MB)"
+  ],
+  [
+   6.284,
+   "\n"
+  ],
+  [
+   6.785,
+   "   ⬇️  Downloading 20250621-00127.csv..."
+  ],
+  [
+   6.785,
+   " "
+  ],
+  [
+   6.818,
+   "✅ (1.19 MB)"
+  ],
+  [
+   6.818,
+   "\n"
+  ],
+  [
+   7.318,
+   "   ⬇️  Downloading 20250607-00664.csv..."
+  ],
+  [
+   7.318,
+   " "
+  ],
+  [
+   7.328,
+   "✅ (713.87 KB)"
+  ],
+  [
+   7.328,
+   "\n"
+  ],
+  [
+   7.829,
+   "   ⬇️  Downloading 20250524-00381.csv..."
+  ],
+  [
+   7.829,
+   " "
+  ],
+  [
+   7.999,
+   "✅ (26.37 MB)"
+  ],
+  [
+   7.999,
+   "\n"
+  ],
+  [
+   8.499,
+   "   ⬇️  Downloading 20250510-00902.csv..."
+  ],
+  [
+   8.499,
+   " "
+  ],
+  [
+   8.503,
+   "✅ (918 bytes)"
+  ],
+  [
+   8.503,
+   "\n"
+  ],
+  [
+   9.004,
+   "   ⬇️  Downloading 20250426-00156.csv..."
+  ],
+  [
+   9.004,
+   " "
+  ],
+  [
+   9.034,
+   "✅ (4.59 MB)"
+  ],
+  [
+   9.034,
+   "\n"
+  ],
+  [
+   9.535,
+   "   ⬇️  Downloading 20250412-00730.csv..."
+  ],
+  [
+   9.535,
+   " "
+  ],
+  [
+   9.548,
+   "✅ (1.82 MB)"
+  ],
+  [
+   9.548,
+   "\n"
+  ],
+  [
+   10.049,
+   "✅ Reached end of uploads (final page had 14 results)\n"
+  ],
+  [
+   10.049,
+   "\n============================================================\n🎉 Download Complete!\n============================================================\n📊 Total uploads found:        14\n⬇️  Successfully downloaded:   10\n"
+  ],
+  [
+   10.049,
+   "⏭️  Skipped (already existed): 4\n"
+  ],
+  [
+   10.049,
+   "💾 Total data size:            177,251,949 bytes (169.04 MB)"
+  ],
+  [
+   10.049,
+   "\n📂 Saved to:                   D:\\tmp\\wardrive\\vault\n\n💡 Next Steps:"
+  ],
+  [
+   10.049,
+   "\n   • Import these CSVs into your GIS software or analysis tools"
+  ],
+  [
+   10.049,
+   "\n   • Backup these files to cloud storage"
+  ],
+  [
+   10.049,
+   "\n   • Keep them safe - this is YOUR wardriving history!"
+  ],
+  [
+   10.049,
+   "\n\n- Love, Ringmast4r <3"
+  ],
+  [
+   10.049,
+   "\n\n"
+  ]
+ ],
+ "requests": [
+  {
+   "t": 2.941,
+   "line": "GET /api/v2/file/transactions?pagestart=0&pageend=100 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  },
+  {
+   "t": 2.948,
+   "line": "GET /api/v2/file/csv/20250815-00233 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  },
+  {
+   "t": 5.202,
+   "line": "GET /api/v2/file/csv/20250802-01560 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  },
+  {
+   "t": 5.724,
+   "line": "GET /api/v2/file/csv/20250719-00048 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  },
+  {
+   "t": 6.228,
+   "line": "GET /api/v2/file/csv/20250704-00915 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  },
+  {
+   "t": 6.808,
+   "line": "GET /api/v2/file/csv/20250621-00127 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  },
+  {
+   "t": 7.321,
+   "line": "GET /api/v2/file/csv/20250607-00664 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  },
+  {
+   "t": 7.831,
+   "line": "GET /api/v2/file/csv/20250524-00381 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  },
+  {
+   "t": 8.502,
+   "line": "GET /api/v2/file/csv/20250510-00902 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  },
+  {
+   "t": 9.007,
+   "line": "GET /api/v2/file/csv/20250426-00156 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  },
+  {
+   "t": 9.537,
+   "line": "GET /api/v2/file/csv/20250412-00730 HTTP/1.1",
+   "status": 200,
+   "auth": "Basic (token)",
+   "agent": "WiGLE-Vault/1.0.0"
+  }
+ ],
+ "vault": [
+  [
+   "20250412-00730.csv",
+   1903447
+  ],
+  [
+   "20250426-00156.csv",
+   4816225
+  ],
+  [
+   "20250510-00902.csv",
+   918
+  ],
+  [
+   "20250524-00381.csv",
+   27650331
+  ],
+  [
+   "20250607-00664.csv",
+   731002
+  ],
+  [
+   "20250621-00127.csv",
+   1245870
+  ],
+  [
+   "20250704-00915.csv",
+   9104556
+  ],
+  [
+   "20250719-00048.csv",
+   64318
+  ],
+  [
+   "20250802-01560.csv",
+   3377420
+  ],
+  [
+   "20250815-00233.csv",
+   118734009
+  ],
+  [
+   "20250906-00771.csv",
+   412650
+  ],
+  [
+   "20250927-01108.csv",
+   5930112
+  ],
+  [
+   "20251011-00392.csv",
+   868204
+  ],
+  [
+   "20251018-00417.csv",
+   2412887
+  ]
+ ]
+}

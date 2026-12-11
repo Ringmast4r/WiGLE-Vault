@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WiGLE Vault README tiles</title>
+<!-- One tile per feature and the foot strip; capture_tiles.py screenshots each at 2x into docs/media/.
+     The picture in every tile is real: lines the script printed in the recorded run (data/run.json,
+     made by record_run.py against the local stand-in), the requests the stand-in received, the
+     script's own source lines, and the file names of the v1.1.0 release. capture_tiles.py hands the
+     page window.RUN (run.json) and window.SRC (the lines of wigle_vault.py) before it loads.
+     Colours: black, the repo's purple #5C227A and a lilac tint of it. Fonts as on ringmast4r.com and
+     the profile page: Big Shoulders Display, DM Sans, DM Mono, Cinzel Decorative. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Cinzel+Decorative:wght@700&display=block" rel="stylesheet">
+<style>
+  :root { --acc: #5c227a; --lilac: #b27bff; --hot: #cfa8ff; --ink: #f5effa; --muted: #c2b6cf; --bulb: #ffd9a0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px; background: #000; color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; }
+  .tile { position: relative; width: 1200px; height: 400px; margin: 0 0 36px; border-radius: 28px; padding: 2px;
+    background: linear-gradient(120deg, var(--lilac), var(--acc) 45%, rgba(255,255,255,.08) 72%, var(--lilac)); }
+  .inner { position: absolute; inset: 2px; border-radius: 26px; overflow: hidden;
+    background: radial-gradient(680px 440px at var(--gx) 55%, rgba(126,58,204,.30), transparent 70%), linear-gradient(180deg, #120b19, #050308); }
+  .inner::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 28px 28px; mask-image: linear-gradient(var(--md), transparent 0%, #000 60%); }
+  /* the marquee: a row of bulbs along the top, as on the profile page's tiles */
+  .bulbs { position: absolute; left: 26px; right: 26px; top: 13px; height: 8px; display: flex; justify-content: space-between; z-index: 3; }
+  .bulbs i { width: 6px; height: 6px; border-radius: 50%; background: var(--bulb); box-shadow: 0 0 7px 2px rgba(255,190,110,.6), 0 0 2px #fff inset; }
+  .bulbs i:nth-child(3n+2) { background: #8f55d8; box-shadow: 0 0 6px 1px rgba(150,80,230,.7); }
+  .copy { position: absolute; top: 50px; width: 540px; z-index: 2; }
+  .right .copy { left: 56px; } .left .copy { right: 56px; }
+  .num { font: 500 13px/1 'DM Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--hot); }
+  .num span { color: #8e8499; letter-spacing: .08em; }
+  h2 { margin: 14px 0 12px; font: 800 47px/0.98 'Big Shoulders Display', sans-serif; letter-spacing: .015em; text-transform: uppercase; color: #fff; }
+  h2 em { font-style: normal; color: var(--hot); text-shadow: 0 0 22px rgba(150,80,230,.7); }
+  p { margin: 0; font: 400 16px/1.5 'DM Sans'; color: var(--muted); max-width: 530px; }
+  p code { font: 500 14px 'DM Mono', monospace; color: #e9dcff; }
+  .chips { position: absolute; bottom: 32px; display: flex; flex-wrap: wrap; gap: 8px; max-width: 550px; z-index: 2; }
+  .right .chips { left: 56px; } .left .chips { right: 56px; justify-content: flex-end; }
+  .chip { font: 500 12px/1 'DM Mono', monospace; letter-spacing: .03em; color: #fff; padding: 8px 12px; border-radius: 999px;
+    border: 1px solid rgba(178,123,255,.75); background: rgba(126,58,204,.16); white-space: nowrap; }
+  .stage { position: absolute; top: 0; width: 590px; height: 400px; perspective: 1400px; z-index: 1; display: flex; align-items: center; justify-content: center; }
+  .right .stage { right: 0; } .left .stage { left: 0; }
+  .win { width: 520px; border-radius: 12px; overflow: hidden; background: #0b0810; position: relative;
+    box-shadow: 0 0 0 1.5px rgba(178,123,255,.6), 0 40px 60px -24px #000, 0 0 70px -10px #7c3acc; }
+  .right .win { transform: rotateY(-14deg) rotateX(5deg); } .left .win { transform: rotateY(14deg) rotateX(5deg); }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,.09), transparent 34%); pointer-events: none; }
+  .bar { height: 26px; background: linear-gradient(180deg, #1d1427, #140d1c); border-bottom: 1px solid rgba(178,123,255,.18); position: relative; }
+  .bar::after { content: ""; position: absolute; left: 12px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--lilac); box-shadow: 0 0 6px var(--lilac), 13px 0 0 #43334f, 26px 0 0 #43334f; }
+  .bar b { position: absolute; left: 0; right: 0; text-align: center; font: 500 10.5px/26px 'DM Mono', monospace; color: #a595b6; letter-spacing: .04em; }
+  .body { padding: 14px 18px 16px; font: 500 11.6px/1.72 'DM Mono', 'Segoe UI Emoji', monospace; color: #efe6f8; min-height: 236px; }
+  .body .l { white-space: pre; overflow: hidden; }
+  .body .gap { color: #6f6380; }
+  .body .hi { color: #fff; background: rgba(126,58,204,.30); box-shadow: 0 0 0 1px rgba(178,123,255,.45); border-radius: 4px; }
+  .body .dim { color: #9e90ad; }
+  .body .ok { color: #7ee2a0; }
+  .src { display: grid; grid-template-columns: 34px 1fr; }
+  .src i { font-style: normal; color: #6f6380; text-align: right; padding-right: 10px; }
+  .src span { white-space: pre-wrap; }
+  .src .k { color: var(--hot); }
+  .rule { height: 1px; margin: 10px 0; background: rgba(178,123,255,.25); }
+  .way { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 11px 14px; margin: 0 0 9px; border-radius: 9px; border: 1px solid rgba(178,123,255,.35); background: rgba(126,58,204,.10); }
+  .way:last-child { margin: 0; }
+  .way b { font: 500 13.5px/1.3 'DM Mono', monospace; color: #fff; }
+  .way u { text-decoration: none; font: 500 12px/1.3 'DM Mono', monospace; color: var(--hot); text-align: right; }
+  .way small { grid-column: 1 / 3; font: 400 12.5px/1.35 'DM Sans'; color: #b5a8c3; }
+  .foot { width: 1200px; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
+    background: radial-gradient(520px 120px at 50% 55%, rgba(126,58,204,.26), transparent 70%), linear-gradient(180deg, #0d0812, #000); }
+  .foot i { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #000, var(--lilac), var(--acc), var(--lilac), #000); }
+  .foot .w { font: 700 32px/1 'Cinzel Decorative', serif; letter-spacing: .07em; color: #fff; text-shadow: 0 0 20px rgba(150,80,230,.7); }
+  .foot .w b { font-weight: 700; color: #c39bff; }
+  .foot small { margin-top: 13px; font: 500 12px/1 'DM Mono', monospace; letter-spacing: .36em; text-transform: uppercase; color: #cbbedb; }
+  .foot small b { font-weight: 500; color: var(--lilac); padding: 0 .4em; }
+</style>
+</head>
+<body>
+<div id="tiles"></div>
+<div class="foot" id="foot"><i></i><div class="w">WiGLE <b>Vault</b></div><small>Ringmast4r<b>·</b>your wardriving history<b>·</b>on your own disk</small></div>
+
+<script>
+const RUN = window.RUN, SRC = window.SRC;
+const OUT = RUN.events.map(e => e[1]).join('').split('\n');           // every line the script printed
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const one = re => { const l = OUT.find(x => re.test(x)); if (l === undefined) throw new Error('no line matches ' + re); return l; };
+const all = re => OUT.filter(x => re.test(x));
+const L = (s, c = '') => `<div class="l ${c}">${esc(s.replace(/^ {3}/, ''))}</div>`;
+const GAP = '<div class="l gap">⋮</div>';
+const term = (title, html) => `<div class="win"><div class="bar"><b>${title}</b></div><div class="body">${html}</div></div>`;
+
+const downloads = all(/Downloading .*✅/), skips = all(/Skipping /);
+const biggest = downloads.slice().sort((a, b) => mb(b) - mb(a))[0];
+function mb(l) { const m = l.match(/\(([\d.]+) (MB|KB|bytes)\)/); return +m[1] * ({ MB: 1048576, KB: 1024, bytes: 1 })[m[2]]; }
+const skipped = +one(/Skipped \(already existed\)/).match(/(\d+)\s*$/)[1];
+const reqs = RUN.requests, gets = reqs.filter(r => r.line.startsWith('GET ')).length;
+const line = n => SRC[n - 1].replace(/^ {16}/, '');                      // a source line by its number in wigle_vault.py
+const src = (a, b, mark) => `<div class="src">${Array.from({ length: b - a + 1 }, (_, i) => a + i).map(n =>
+  `<i>${n}</i><span>${esc(line(n)).replace(mark, m => `<b class="k">${m}</b>`)}</span>`).join('')}</div>`;
+const first = SRC.findIndex(l => l.includes('stream=True')) + 1, loop = SRC.findIndex(l => l.includes('iter_content(')) + 1;
+if (!first || !loop) throw new Error('the streaming lines moved in wigle_vault.py');
+
+const ART = {
+  all: term('wigle_vault.py', L(one(/Fetching page 1/)) + L(one(/Found \d+ transaction/)) + downloads.slice(0, 3).map(l => L(l)).join('') + GAP
+    + L(one(/Reached end of uploads/)) + L(one(/Total uploads found/), 'hi') + L(one(/Successfully downloaded/)) + L(one(/Total data size/))),
+  resume: term('wigle_vault.py, run again', L(one(/Found \d+ transaction/)) + skips.map(l => L(l, 'hi')).join('') + L(downloads[0]) + GAP
+    + L(one(/Successfully downloaded/)) + L(one(/Skipped \(already existed\)/), 'hi')),
+  big: term(`wigle_vault.py, lines ${first} and ${loop - 1} to ${loop + 3}`, src(first, first, /timeout=600|stream=True/g) + src(loop - 1, loop + 3, /chunk_size=8192/g)
+    + '<div class="rule"></div>' + L(biggest, 'hi')),
+  token: term('what the stand-in received in the recording', L(reqs[0].line.replace(' HTTP/1.1', '') + '   ' + reqs[0].status)
+    + L('    Authorization: ' + reqs[0].auth, 'dim') + L('    User-Agent: ' + reqs[0].agent, 'dim')
+    + reqs.slice(1, 5).map(r => L(r.line.replace(' HTTP/1.1', '') + '   ' + r.status)).join('') + GAP
+    + L(`${reqs.length} requests: ${gets} GET, ${reqs.length - gets} of any other kind`, 'hi')),
+  ways: term('three ways in', `
+    <div class="way"><b>WiGLE-Vault-Windows-v1.1.0.zip</b><u>12.4 MB</u><small>Windows. The program is inside: unzip, double-click RUN_ME.bat. No Python.</small></div>
+    <div class="way"><b>wigle-vault-mac.sh</b><u>2 KB</u><small>macOS. One file: checks Python 3, installs requests, fetches the script, runs it.</small></div>
+    <div class="way"><b>python wigle_vault.py</b><u>${SRC.length} lines</u><small>Anywhere Python 3.6 or newer runs, with one library: requests.</small></div>`),
+};
+const FEATURES = [
+  { id: 'all', tag: 'one command', name: 'Every upload, <em>one</em> command',
+    line: 'Asks WiGLE for the list of everything you have uploaded, 100 entries a page, and saves each upload as a CSV in a <code>vault</code> folder, named by its transaction id. A tally at the end counts what was found, downloaded, skipped and failed.',
+    chips: ['file/transactions', '100 a page', 'vault/<id>.csv', '0.5 s between files'] },
+  { id: 'resume', tag: 'run it again', name: 'A second run gets only what is <em>missing</em>',
+    line: 'Before each download it looks in the vault. A file that is already there is skipped and counted, so a run after a stop, or a month later, fetches only the uploads you do not have yet.',
+    chips: ['already there = skipped', 'nothing fetched twice', `${skipped} skipped in the recording`] },
+  { id: 'big', tag: 'big logs', name: 'Built for the <em>long</em> drives',
+    line: 'Each CSV is streamed to disk in 8,192-byte pieces, so a log of a hundred megabytes never sits in memory. The connection may stay quiet for ten minutes before the script gives up on a file.',
+    chips: ['stream=True', 'chunk_size=8192', 'timeout=600', `${biggest.match(/\(([^)]+)\)/)[1]} in the recording`] },
+  { id: 'token', tag: 'your token', name: 'Your token goes to <em>WiGLE</em>, nowhere else',
+    line: 'Two addresses on api.wigle.net over HTTPS, both read with GET: your upload list and each CSV. The token rides in the Authorization header, lives in memory while the script runs and is never written to disk. Nothing on your account is changed.',
+    chips: ['api.wigle.net', 'HTTPS', 'GET only', `${SRC.length} lines you can read`] },
+  { id: 'ways', tag: 'no setup', name: 'Windows, macOS, Linux: pick your <em>door</em>',
+    line: 'A Windows zip with the program built in, a one-file macOS runner that sets itself up, or the script itself wherever Python runs. All three ask for the token, then do the same job.',
+    chips: ['WiGLE-Vault.exe', 'wigle-vault-mac.sh', 'Python 3.6+', 'one library: requests'] },
+];
+const N = n => String(n).padStart(2, '0');
+function build() {
+  const box = document.getElementById('tiles');
+  FEATURES.forEach((f, i) => {
+    const side = i % 2 ? 'left' : 'right';
+    const t = document.createElement('section');
+    t.className = `tile ${side}`; t.id = `tile-${f.id}`;
+    t.style.cssText = `--gx:${side === 'right' ? '80%' : '20%'};--md:${side === 'right' ? '90deg' : '270deg'}`;
+    t.innerHTML = `<div class="inner"><div class="bulbs">${'<i></i>'.repeat(44)}</div>
+      <div class="copy"><div class="num">${N(i + 1)} // <span>${f.tag}</span></div><h2>${f.name}</h2><p>${f.line}</p></div>
+      <div class="chips">${f.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+      <div class="stage">${ART[f.id]}</div></div>`;
+    box.appendChild(t);
+  });
+  document.body.dataset.ready = '1';
+}
+document.fonts.ready.then(() => { try { build(); } catch (e) { document.body.dataset.error = String(e && e.stack || e); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WiGLE Vault recorded run</title>
+<!-- Replays data/run.json (the real script's output, chunk by chunk, at the times it was printed) in
+     a terminal window. render_demo.py hands the page window.RUN, then calls seek(t) for every frame
+     and screenshots it into docs/media/demo.webp. Nothing is typed in by hand except the dots that
+     stand for the pasted token: the token is not on screen and not in run.json. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1000px; height: 640px; overflow: hidden;
+    background: radial-gradient(700px 420px at 50% 40%, #2a1040, #0a0610 75%); font-family: 'DM Mono', 'Segoe UI Emoji', monospace; }
+  .win { position: absolute; left: 22px; top: 20px; right: 22px; bottom: 46px; border-radius: 12px; overflow: hidden; background: #0b0810;
+    box-shadow: 0 0 0 1.5px rgba(178,123,255,.55), 0 24px 50px -18px #000, 0 0 70px -14px #7c3acc; }
+  .bar { height: 30px; background: linear-gradient(180deg, #1d1427, #140d1c); border-bottom: 1px solid rgba(178,123,255,.18); position: relative; }
+  .bar::after { content: ""; position: absolute; left: 14px; top: 11px; width: 9px; height: 9px; border-radius: 50%; background: #b27bff;
+    box-shadow: 0 0 6px #b27bff, 15px 0 0 #43334f, 30px 0 0 #43334f; }
+  .bar b { position: absolute; left: 0; right: 0; text-align: center; font: 500 11.5px/30px 'DM Mono', monospace; color: #a595b6; letter-spacing: .04em; }
+  .bar u { position: absolute; right: 14px; top: 0; text-decoration: none; font: 500 11px/30px 'DM Mono', monospace; color: #cfa8ff; }
+  #screen { position: absolute; left: 0; right: 0; top: 30px; bottom: 0; padding: 12px 20px; overflow: hidden;
+    font: 500 13.2px/19.6px 'DM Mono', 'Segoe UI Emoji', monospace; color: #efe6f8; white-space: pre; }
+  #screen .mask { color: #cfa8ff; letter-spacing: .05em; }
+  #screen .cur { display: inline-block; width: 8px; height: 15px; background: #cfa8ff; vertical-align: -2px; box-shadow: 0 0 8px #b27bff; }
+  .note { position: absolute; left: 0; right: 0; bottom: 15px; text-align: center; font: 500 10.5px/1 'DM Mono', monospace; letter-spacing: .2em;
+    text-transform: uppercase; color: #b9a8cc; }
+  .note b { font-weight: 500; color: #b27bff; padding: 0 .5em; }
+</style>
+</head>
+<body>
+<div class="win"><div class="bar"><b>python wigle_vault.py</b><u id="clock"></u></div><div id="screen"></div></div>
+<div class="note" id="note"></div>
+<script>
+const RUN = window.RUN, ROWS = 28;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const END = RUN.events[RUN.events.length - 1][0];
+const PASTE = RUN.entered_at - 0.9;                     // when the dots for the pasted token appear
+window.LENGTH = END + 3.4;                              // hold the summary at the end
+document.getElementById('note').innerHTML =
+  `real output<b>·</b>wigle_vault.py ${RUN.script_version}<b>·</b>Python ${RUN.python} on ${RUN.os}<b>·</b>local stand-in, made-up uploads`;
+window.seek = t => {
+  let html = '';
+  for (const [at, text] of RUN.events) {
+    if (at > t) break;
+    html += esc(text);
+    if (text.includes('Paste your WiGLE token here')) {   // the script waits here; show the paste, masked
+      if (t >= PASTE) html += '<span class="mask">' + '•'.repeat(28) + '</span>';
+      if (t >= RUN.entered_at) html += '\n';
+    }
+  }
+  const lines = html.split('\n');
+  const view = lines.slice(Math.max(0, lines.length - ROWS));
+  document.getElementById('screen').innerHTML = view.join('\n') + (t < END ? '<span class="cur"></span>' : '');
+  document.getElementById('clock').textContent = Math.min(t, END).toFixed(1) + ' s';
+};
+document.fonts.ready.then(() => { seek(0); document.body.dataset.ready = '1'; });
+</script>
+</body>
+</html>

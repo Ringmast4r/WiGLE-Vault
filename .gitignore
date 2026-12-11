@@ -44,3 +44,6 @@ Thumbs.db
 *.token
 token.txt
 credentials.txt
+
+# README media build: test stills
+tools/readme/frames/
